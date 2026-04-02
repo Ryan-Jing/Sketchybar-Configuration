@@ -1,7 +1,8 @@
 #!/bin/bash
 
 PLUGIN_DIR="$HOME/.config/sketchybar/plugins"
-POMO_BIN="/Users/ryanjing/Local/Projects-Local/Embedded/C-Practice/pomodoro/pomodoro"
+POMO_ROOT="${POMO_ROOT:-$HOME/Local/Projects-Local/Embedded/Rust-Practice/pomodoro}"
+POMO_BIN="${POMO_BIN:-$POMO_ROOT/target/release/pomodoro}"
 LOCK_FILE="/tmp/sketchybar_pomodoro.pid"
 
 case "$1" in

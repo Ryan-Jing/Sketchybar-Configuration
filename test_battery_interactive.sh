@@ -137,7 +137,7 @@ cleanup() {
   echo ""
   echo "Restoring normal battery updates..."
   # Trigger the actual battery script to update
-  NAME=battery /Users/ryanjing/.config/sketchybar/plugins/battery_bar.sh
+  NAME=battery "$HOME/.config/sketchybar/plugins/battery_bar.sh"
   # Reset terminal
   stty sane
   echo "Done!"

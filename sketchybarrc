@@ -1,6 +1,7 @@
 # This is a demo config with fixes for alignment issues
 ITEM_DIR="$HOME/.config/sketchybar/items" # Directory where the items are configured
 PLUGIN_DIR="$HOME/.config/sketchybar/plugins" # Directory where all the plugin scripts are stored
+# "$PLUGIN_DIR/audio_viz_manager.sh"
 
 ##### Bar Appearance #####
 sketchybar --bar position=top height=40 blur_radius=30 color=0x40000000
@@ -38,74 +39,77 @@ sketchybar --default "${default[@]}"
 ##### Adding Right Items #####
 
 # Weather right-most item, right of date
- sketchybar --add item weather right \
-   --set weather update_freq=1800 \
-                  script="$PLUGIN_DIR/weather.sh" \
-                  icon.font="Monocraft:Bold:11.5" \
-                  icon.padding_left=0 \
-                  icon.padding_right=0 \
-                  icon.y_offset=0 \
-                  label.drawing=off \
- --subscribe weather system_woke  # Also refresh after sleep
+ # sketchybar --add item weather right \
+ #  --set weather  script="$PLUGIN_DIR/weather.sh" \
+ #                  icon.font="Monocraft:10" \
+ #                  update_freq=30 \
+ #                  icon.padding_left=0 \
+ #                  icon.padding_right=0 \
+ #                  icon.y_offset=1 \
+ #                  label.drawing=off \
+ # --subscribe weather system_woke  # Also refresh after sleep
 
 # Weather Label (Temperature) - added after weather so it appears to the left
-# sketchybar --add item weather.label right \
-#            --set weather.label icon.drawing=off \
-#                                label.font="Monocraft:Bold:10.5" \
-#                                label.padding_right=7 \
-#                                label.padding_left=2 \
-#                                padding_right=0 \
-#                                width=dynamic \
-#                                y_offset=0
+sketchybar --add item weather right \
+           --set weather script="$PLUGIN_DIR/weather.sh" \
+                               icon.font="Monocraft:Bold:13" \
+                               update_freq=300 \
+                               icon.padding_right=-10 \
+                               icon.padding_left=2 \
+                               y_offset=0 \
+           --subscribe weather system_woke
 
 # Separator between weather and date
 sketchybar --add item weather.divider right \
            --set weather.divider icon="|" \
                          icon.color=0xff808080 \
+                         icon.font="Monocraft:Bold:13.0" \
                          icon.padding_left=2 \
-                         icon.padding_right=8 \
+                         icon.padding_right=6 \
+                         icon.y_offset=0 \
                          label.drawing=off
 
 # Date, right-most item (no icon, just date)
 sketchybar --add item date right \
            --set date script="$PLUGIN_DIR/date.sh" \
-                       update_freq=10 \
-                       icon.drawing=off
-                       font.size=10.5
-                       padding_right=6 \
-                       font = "Monocraft:Bold:10.5"
+                       icon.drawing=off \
+                       font = "Monocraft:11" \
+                        update_freq=60 \
 
 # Separator between date and clock
 sketchybar --add item date.divider right \
            --set date.divider icon="|" \
                          icon.color=0xff808080 \
-                         icon.padding_left=4 \
+                         icon.font="Monocraft:Bold:13.0" \
+                         icon.padding_left=2 \
                          icon.padding_right=6 \
                          label.drawing=off
 
 # Clock, second ight-most item (no icon, just time)
 sketchybar --add item clock right \
            --set clock script="$PLUGIN_DIR/time.sh" \
-                       update_freq=10 \
-                       padding_right=2 \
+                       font = "Monocraft:11" \
+                       update_freq=1 \
                        icon.drawing=off
 
-# Separator between battery and clock
+# Separator between battery and wifi
 sketchybar --add item divider right \
            --set divider icon="|" \
                          icon.color=0xff808080 \
-                         icon.padding_left=8 \
-                         icon.padding_right=8 \
+                         icon.font="Monocraft:Bold:13.0" \
+                         icon.padding_left=2 \
+                         icon.padding_right=6 \
                          label.drawing=off
 
 # Battery percentage label
 sketchybar --add item battery right \
            --set battery script="$PLUGIN_DIR/battery_bar.sh" \
-                         update_freq=120 \
+                         font = "Monocraft:11" \
+                         update_freq=10 \
                          icon.drawing=off \
                          label.width=35 \
-                         padding_left=8 \
-                         padding_right=-5 \
+                         padding_left=6 \
+                         padding_right=1\
            --subscribe battery system_woke power_source_change
 
 # Battery right cap (circular, rounded corner on right) - overlaps empty portion
@@ -169,7 +173,7 @@ sketchybar --add item battery.charging right \
                                   icon.font="Monocraft:Bold:11.0" \
                                   icon.drawing=off \
                                   label.drawing=off \
-                                  padding_left=3 \
+                                  padding_left=1 \
                                   padding_right=-3 \
                                   icon.y_offset=0 \
 
@@ -180,15 +184,65 @@ sketchybar --add item battery.low_power right \
                                     icon.drawing=off \
                                     label.drawing=off \
                                     icon.y_offset=-1 \
-                                    padding_left=5 \
+                                    padding_left=4 \
                                     padding_right=-2 \
                                     icon.y_offset=1.9 \
 
-# Tailscale Divider (between tailscale and battery)
+# Separator between wifi and battery
+sketchybar --add item wifi.divider right \
+           --set wifi.divider icon="|" \
+                         icon.color=0xff808080 \
+                         icon.font="Monocraft:Bold:13.0" \
+                         icon.padding_left=6 \
+                         icon.padding_right=11 \
+                         label.drawing=off
+
+# Wifi signal strength indicator (three vertical bars)
+# Bottom bar (weakest signal indicator)
+sketchybar --add item wifi.dot_bot right \
+           --set wifi.dot_bot icon.drawing=off \
+                              label.drawing=off \
+                              background.color=0xff404040 \
+                              background.height=2 \
+                              background.corner_radius=1 \
+                              background.y_offset=-4 \
+                              width=8 \
+                              padding_left=0 \
+                              padding_right=8
+
+# Middle bar
+sketchybar --add item wifi.dot_mid right \
+           --set wifi.dot_mid icon.drawing=off \
+                              label.drawing=off \
+                              background.color=0xff404040 \
+                              background.height=2 \
+                              background.corner_radius=1 \
+                              background.y_offset=0 \
+                              width=8 \
+                              padding_left=0 \
+                              padding_right=0
+
+# Top bar (strongest signal indicator) - runs the wifi script
+sketchybar --add item wifi.dot_top right \
+           --set wifi.dot_top icon.drawing=off \
+                              label.drawing=off \
+                              background.color=0xff404040 \
+                              background.height=2 \
+                              background.corner_radius=1 \
+                              background.y_offset=4 \
+                              width=8 \
+                              padding_left=0 \
+                              padding_right=-8 \
+                              script="$PLUGIN_DIR/wifi.sh" \
+                              update_freq=10 \
+           --subscribe wifi.dot_top wifi_change system_woke
+
+# Tailscale Divider (between tailscale and battery / audio)
 sketchybar --add item tailscale.divider right \
            --set tailscale.divider icon="|" \
+                         icon.font="Monocraft:Bold:13.0" \
                          icon.color=0xff808080 \
-                         icon.padding_left=1 \
+                         icon.padding_left=0 \
                          icon.padding_right=10 \
                          label.drawing=off \
                          drawing=off
@@ -198,7 +252,7 @@ sketchybar --add item tailscale right \
            --set tailscale script="$PLUGIN_DIR/tailscale.sh" \
                           update_freq=30 \
                           icon="☵" \
-                          icon.font="Monocraft Nerd Font:Bold:14.0" \
+                          icon.font="Monocraft Nerd Font:Bold:15.0" \
                           icon.y_offset=1 \
                           label.drawing=off \
                           drawing=off \
@@ -208,6 +262,7 @@ sketchybar --add item tailscale right \
 # Pomodoro Divider
 sketchybar --add item pomodoro.divider right \
            --set pomodoro.divider icon="|" \
+                         icon.font="Monocraft:Bold:13.0" \
                          icon.color=0xff808080 \
                          icon.padding_left=8 \
                          icon.padding_right=10 \
@@ -218,13 +273,99 @@ sketchybar --add item pomodoro.divider right \
 sketchybar --add item pomodoro right \
            --set pomodoro update_freq=0 \
                           icon="" \
-                          icon.font="Monocraft:Bold:10.0" \
+                          icon.font="Monocraft:Bold:11.0" \
                           icon.y_offset=0.9 \
                           label="25:00" \
                           drawing=off \
-                          icon.padding_left=10 \
+                          icon.padding_left=2 \
                           icon.padding_right=1.5 \
                           label.padding_right=-1.5
+
+# Separator between audio visualizer and battery
+sketchybar --add item audio.divider right \
+           --set audio.divider icon="|" \
+                         icon.color=0xff808080 \
+                         icon.font="Monocraft:Bold:13.0" \
+                         icon.padding_left=2 \
+                         icon.padding_right=10 \
+                         label.drawing=off \
+                         drawing=off
+
+# Audio visualizer bars
+sketchybar --add item audio.bar4 right \
+           --set audio.bar4 icon.drawing=off \
+                              label.drawing=off \
+                              drawing=off \
+                              background.drawing=on \
+                              background.color=0xffffffff \
+                              background.corner_radius=1 \
+                              background.height=2 \
+                              background.padding_left=3 \
+                              background.padding_right=3 \
+                              background.y_offset=0 \
+                              width=2 \
+                              padding_left=0 \
+                              padding_right=8
+
+sketchybar --add item audio.bar3 right \
+           --set audio.bar3 icon.drawing=off \
+                              label.drawing=off \
+                              drawing=off \
+                              background.drawing=on \
+                              background.color=0xffffffff \
+                              background.corner_radius=1 \
+                              background.height=2 \
+                              background.padding_left=3 \
+                              background.padding_right=3 \
+                              background.y_offset=0 \
+                              width=2 \
+                              padding_left=0 \
+                              padding_right=11
+
+sketchybar --add item audio.bar2 right \
+           --set audio.bar2 icon.drawing=off \
+                              label.drawing=off \
+                              drawing=off \
+                              background.drawing=on \
+                              background.color=0xffffffff \
+                              background.corner_radius=1 \
+                              background.height=2 \
+                              background.padding_left=3 \
+                              background.padding_right=3 \
+                              background.y_offset=0 \
+                              width=2 \
+                              padding_left=0 \
+                              padding_right=14
+
+sketchybar --add item audio.bar1 right \
+           --set audio.bar1 icon.drawing=off \
+                              label.drawing=off \
+                              drawing=off \
+                              background.drawing=on \
+                              background.color=0xffffffff \
+                              background.corner_radius=1 \
+                              background.height=2 \
+                              background.padding_left=3 \
+                              background.padding_right=3 \
+                              background.y_offset=0 \
+                              width=2 \
+                              padding_left=0 \
+                              padding_right=17
+
+sketchybar --add item audio.hidden_bar right \
+           --set audio.hidden_bar icon.drawing=off \
+                              label.drawing=off \
+                              drawing=off \
+                              background.drawing=off \
+                              width=19 \
+                              padding_left=0\
+                              padding_right=0
+
+sketchybar --add item audio.manager right \
+           --set audio.manager drawing=off \
+                                script="$PLUGIN_DIR/audio_viz_manager.sh" \
+                                update_freq=3 \
+           --subscribe audio.manager media_change system_woke
 
 sketchybar --add event aerospace_workspace_change
 
@@ -279,6 +420,7 @@ sketchybar --add item chevron left \
 # Add front_app with consistent positioning
 sketchybar --add item front_app left \
            --set front_app icon.drawing=off \
+                          label.font="Monocraft:Bold:10.0" \
                           padding_left=5 \
                             y_offset=1 \
                           script="$PLUGIN_DIR/front_app.sh" \

@@ -11,7 +11,7 @@ JQ=/opt/homebrew/bin/jq
 # Use cache if fresh
 if [[ -f "$CACHE_FILE" ]] && [[ $(($(date +%s) - $(stat -f%m "$CACHE_FILE"))) -lt $CACHE_AGE ]]; then
     source "$CACHE_FILE"
-    sketchybar --set "$NAME" icon="$ICON" --set "${NAME}.label" label="$LABEL"
+    sketchybar --set "$NAME" icon="$ICON" # label="$LABEL" #"${NAME}.label"
     exit 0
 fi
 
@@ -41,7 +41,7 @@ if [[ -z "$WEATHER" ]] || ! echo "$WEATHER" | $JQ empty 2>/dev/null; then
                 fi
                 ;;
             1|2|3)
-                ICON="●" ;;
+                ICON="∴" ;;
             45|48)
                 ICON="☁" ;;
             51|53|55)
@@ -53,11 +53,11 @@ if [[ -z "$WEATHER" ]] || ! echo "$WEATHER" | $JQ empty 2>/dev/null; then
             95|96|99)
                 ICON="⛈" ;;
             *)
-                ICON="◦" ;;
+                ICON="ᛃ" ;;
         esac
         LABEL="${TEMP}°C"
     else
-        ICON=""
+        ICON="ᛃ"
         LABEL="--"
     fi
 else
@@ -84,7 +84,7 @@ else
         "Mist"|"Fog"|"Freezing fog"|"Cloudy"|"Overcast")
             ICON="☁" ;;
         "Partly cloudy")
-            ICON="●" ;;
+            ICON="∴" ;;
         "Sunny"|"Clear")
             if [[ "$IS_DAY" == "0" ]]; then
                 ICON="○"
@@ -93,13 +93,16 @@ else
             fi
             ;;
         *)
-            ICON="◦" ;;
+            ICON="ᛃ" ;;
     esac
     LABEL="${TEMP}°C"
 fi
+
+# Fallback icon if anything went wrong
+ICON="${ICON:-ᛃ}"
 
 echo "ICON='$ICON'" > "$CACHE_FILE"
 echo "LABEL='$LABEL'" >> "$CACHE_FILE"
 chmod 600 "$CACHE_FILE"
 
-sketchybar --set "$NAME" icon="$ICON" --set "${NAME}.label" label="$LABEL"
+sketchybar --set "$NAME" icon="$ICON" # label="$LABEL" #"${NAME}.label"

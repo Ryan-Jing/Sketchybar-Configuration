@@ -4,8 +4,8 @@ PERCENTAGE="$(pmset -g batt | grep -Eo "\d+%" | cut -d% -f1)"
 CHARGING="$(pmset -g batt | grep 'AC Power')"
 LOWPOWER="$(pmset -g | grep lowpowermode | awk '{print $2}')"
 
-# Automatically turn off Low Power Mode when charging
-if [ "$CHARGING" != "" ] && [ "$LOWPOWER" = "1" ]; then
+# Auto-disable LPM only when first plugging in (not on periodic updates)
+if [ "$SENDER" = "power_source_change" ] && [ "$CHARGING" != "" ] && [ "$LOWPOWER" = "1" ]; then
   sudo pmset -a lowpowermode 0
   LOWPOWER="0"
 fi
@@ -76,16 +76,16 @@ else
   RIGHT_CAP_COLOR=0xff404040
 fi
 
-# Determine icon visibility (charging vs low power mode)
-# These will be applied together at the end to avoid jitter
+# Determine icon visibility (charging and low power mode can both show)
 if [ "$CHARGING" != "" ]; then
   CHARGING_VISIBLE=on
-  LOWPOWER_VISIBLE=off
-elif [ "$LOWPOWER" = "1" ]; then
-  CHARGING_VISIBLE=off
-  LOWPOWER_VISIBLE=on
 else
   CHARGING_VISIBLE=off
+fi
+
+if [ "$LOWPOWER" = "1" ]; then
+  LOWPOWER_VISIBLE=on
+else
   LOWPOWER_VISIBLE=off
 fi
 
