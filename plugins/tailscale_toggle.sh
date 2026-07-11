@@ -16,29 +16,35 @@ hide_widget() {
 case "$1" in
     up)
         echo "Bringing Tailscale up..."
-        "$TAILSCALE" up
-        sleep 1
+        # "$TAILSCALE" up
+        tailscale up
+	sleep 1
         show_widget
         echo "Tailscale is now up."
         ;;
     down)
         echo "Bringing Tailscale down..."
-        "$TAILSCALE" down
-        hide_widget
+        # "$TAILSCALE" down
+        tailscale down
+        networksetup -disconnectpppoeservice Tailscale
+	hide_widget
         echo "Tailscale is now down."
         ;;
     *)
         # Toggle based on current state
-        TAILSCALE_STATUS=$("$TAILSCALE" status 2>&1)
+        TAILSCALE_STATUS=$(tailscale status 2>&1)
         if echo "$TAILSCALE_STATUS" | grep -q "Tailscale is stopped"; then
             echo "Tailscale is down, bringing it up..."
-            "$TAILSCALE" up
+            # $TAILSCALE up
+            tailscale up
             sleep 1
             show_widget
             echo "Tailscale is now up."
         else
             echo "Tailscale is up, bringing it down..."
-            "$TAILSCALE" down
+            # $TAILSCALE down
+            tailscale down
+            networksetup -disconnectpppoeservice Tailscale
             hide_widget
             echo "Tailscale is now down."
         fi

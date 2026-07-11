@@ -1,1 +1,10 @@
 .DS_Store
+
+# AI-tool / scratch working directory (not part of the config)
+.codex_work/
+
+# Machine-local, auto-generated data (reveals which apps you run)
+*.local.conf
+
+# Transient runtime state
+/tmp/sketchybar_*

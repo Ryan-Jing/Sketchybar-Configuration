@@ -1,20 +1,29 @@
-#!/bin/bash
+#!/bin/zsh
 
-TAILSCALE="/Applications/Tailscale.app/Contents/MacOS/Tailscale"
+tailscale_active() {
+  ifconfig 2>/dev/null | awk '
+    /^[a-z0-9]+:/ {
+      iface=$1
+      sub(":", "", iface)
+    }
 
-# Check if Tailscale is running and connected
-TAILSCALE_STATUS=$("$TAILSCALE" status 2>&1)
+    iface ~ /^utun/ && $1 == "inet" {
+      split($2, octets, ".")
+      if (octets[1] == 100 && octets[2] >= 64 && octets[2] <= 127) {
+        found=1
+      }
+    }
 
-if echo "$TAILSCALE_STATUS" | grep -q "Tailscale is stopped"; then
-    # Tailscale is down - hide the widget
-    sketchybar --set tailscale drawing=off \
-               --set tailscale.divider drawing=off
-elif echo "$TAILSCALE_STATUS" | grep -q "not logged in"; then
-    # Tailscale is not logged in - hide the widget
-    sketchybar --set tailscale drawing=off \
-               --set tailscale.divider drawing=off
+    END {
+      exit found ? 0 : 1
+    }
+  '
+}
+
+if tailscale_active; then
+  sketchybar --set tailscale drawing=on \
+             --set tailscale.divider drawing=on
 else
-    # Tailscale is up - show the widget
-    sketchybar --set tailscale drawing=on \
-               --set tailscale.divider drawing=on
+  sketchybar --set tailscale drawing=off \
+             --set tailscale.divider drawing=off
 fi
